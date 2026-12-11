@@ -1,0 +1,17 @@
+ can_read | can_update | can_read_ods | can_access_ods
+----------+------------+--------------+----------------
+ t        | f          | f            | f
+(1 row)
+
+SET
+ count
+-------
+   988
+(1 row)
+
+ count
+-------
+    35
+(1 row)
+
+RESET

@@ -1,0 +1,2 @@
+DO
+NOTICE:  optimization results are identical

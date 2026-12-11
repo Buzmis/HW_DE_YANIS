@@ -1,0 +1,25 @@
+BEGIN
+LOCK TABLE
+SELECT 990
+ALTER TABLE
+SELECT 0
+SELECT 0
+ changed_lines_count
+---------------------
+                   0
+(1 row)
+
+ affected_groups_count
+-----------------------
+                     0
+(1 row)
+
+ sale_date | category
+-----------+----------
+(0 rows)
+
+DELETE 0
+INSERT 0 0
+DELETE 0
+INSERT 0 0
+COMMIT

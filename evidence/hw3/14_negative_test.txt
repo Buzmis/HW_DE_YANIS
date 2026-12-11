@@ -1,0 +1,9 @@
+BEGIN
+UPDATE 1
+NOTICE:  test 1 passed - unique keys
+NOTICE:  test 2 passed - required fields
+NOTICE:  test 3 passed - history coverage
+NOTICE:  test 4 passed - source reconciliation
+NOTICE:  test 5 passed - snapshot consistency
+ERROR:  aggregate metrics mismatch
+CONTEXT:  PL/pgSQL function inline_code_block line 127 at RAISE

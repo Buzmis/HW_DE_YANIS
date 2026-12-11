@@ -1,0 +1,7 @@
+ batch_id  | batch_seq |  status
+-----------+-----------+-----------
+ batch_001 |         1 | succeeded
+ batch_002 |         2 | succeeded
+ batch_003 |         3 | succeeded
+ batch_bad |         3 | rejected
+(4 rows)

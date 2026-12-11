@@ -1,0 +1,30 @@
+BEGIN
+LOCK TABLE
+SELECT 988
+ALTER TABLE
+SELECT 5
+SELECT 5
+ changed_lines_count
+---------------------
+                   5
+(1 row)
+
+ affected_groups_count
+-----------------------
+                     5
+(1 row)
+
+ sale_date  |  category
+------------+-------------
+ 2026-11-02 | дом
+ 2026-11-02 | спорт
+ 2026-11-02 | электроника
+ 2026-11-15 | дом
+ 2026-11-20 | дом
+(5 rows)
+
+DELETE 4
+INSERT 0 2
+DELETE 4
+INSERT 0 5
+COMMIT

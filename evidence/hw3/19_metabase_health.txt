@@ -1,0 +1,7 @@
+NAME                     IMAGE                                                                                             COMMAND                  SERVICE    CREATED         STATUS                 PORTS
+hw-de-yanis-metabase-1   metabase/metabase:v0.54.10                                                                        "/app/run_metabase.sh"   metabase   5 minutes ago   Up 5 minutes           127.0.0.1:13000->3000/tcp
+hw-de-yanis-postgres-1   postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37   "docker-entrypoint.s…"   postgres   2 hours ago     Up 2 hours (healthy)   127.0.0.1:15432->5432/tcp
+CONTAINER ID   NAME                     CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O        PIDS
+4affca65f940   hw-de-yanis-metabase-1   2.80%     876MiB / 1.758GiB   48.67%    244kB / 4.1MB   425MB / 797MB    67
+f979db7c6368   hw-de-yanis-postgres-1   0.00%     52.45MiB / 512MiB   10.24%    102MB / 102MB   24.9MB / 160MB   6
+{"status":"ok"}
