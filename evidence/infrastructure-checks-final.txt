@@ -1,0 +1,79 @@
+2026-12-11 19:34:34.215125+00:00
+
+$ docker compose config --quiet
+exit_code=0
+
+$ docker compose exec -T airflow-scheduler airflow db check
+exit_code=0
+[2026-12-11T19:34:38.838+0000] {db.py:1812} INFO - Connection successful.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+
+$ docker compose exec -T airflow-scheduler airflow dags list-import-errors --output json
+exit_code=0
+[]
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+
+$ docker compose exec -T airflow-scheduler /opt/dbt-venv/bin/dbt debug --project-dir /opt/airflow/dbt
+exit_code=0
+19:34:48  Running with dbt=1.9.8
+19:34:48  dbt version: 1.9.8
+19:34:48  python version: 3.11.12
+19:34:48  python path: /opt/dbt-venv/bin/python3.11
+19:34:48  os info: Linux-7.0.14-linuxkit-x86_64-with-glibc2.36
+19:34:48  Using profiles dir at /opt/airflow/dbt
+19:34:48  Using profiles.yml file at /opt/airflow/dbt/profiles.yml
+19:34:48  Using dbt_project.yml file at /opt/airflow/dbt/dbt_project.yml
+19:34:48  adapter type: postgres
+19:34:48  adapter version: 1.9.1
+19:34:48  Configuration:
+19:34:48    profiles.yml file [OK found and valid]
+19:34:48    dbt_project.yml file [OK found and valid]
+19:34:48  Required dependencies:
+19:34:48   - git [OK found]
+
+19:34:48  Connection:
+19:34:48    host: postgres
+19:34:48    port: 5432
+19:34:48    user: shop
+19:34:48    database: shop
+19:34:48    schema: ods
+19:34:48    connect_timeout: 10
+19:34:48    role: None
+19:34:48    search_path: None
+19:34:48    keepalives_idle: 0
+19:34:48    sslmode: None
+19:34:48    sslcert: None
+19:34:48    sslkey: None
+19:34:48    sslrootcert: None
+19:34:48    application_name: dbt
+19:34:48    retries: 1
+19:34:48  Registered adapter: postgres=1.9.1
+19:34:49    Connection test: [OK connection ok]
+
+19:34:49  All checks passed!
+
+$ docker compose exec -T airflow-scheduler /opt/dbt-venv/bin/pip check
+exit_code=0
+No broken requirements found.
+
+$ docker compose exec -T airflow-scheduler python --version
+exit_code=0
+Python 3.11.12
+
+$ docker compose exec -T postgres psql -U postgres -d shop -c SELECT current_database(), version();
+exit_code=0
+ current_database |                                                           version                                                            
+------------------+------------------------------------------------------------------------------------------------------------------------------
+ shop             | PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+
+$ docker compose exec -T postgres psql -U postgres -d shop -c SELECT count(*) AS business_tables FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog', 'information_schema');
+exit_code=0
+ business_tables 
+-----------------
+               0
+(1 row)
+

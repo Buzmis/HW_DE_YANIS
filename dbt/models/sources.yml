@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: stg
+    schema: stg
+    description: Исходные текстовые строки неизменяемых пакетов
+    tables:
+      - name: products
+      - name: orders
+      - name: order_items
+  - name: ods_history
+    schema: ods
+    description: История товаров, которую обновляет отдельная SQL-задача
+    tables:
+      - name: product_history

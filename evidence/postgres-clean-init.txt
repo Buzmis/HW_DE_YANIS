@@ -1,0 +1,6 @@
+ datname |  owner  
+---------+---------
+ airflow | airflow
+ shop    | shop
+(2 rows)
+

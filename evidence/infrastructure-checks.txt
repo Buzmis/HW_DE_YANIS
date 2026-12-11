@@ -1,0 +1,68 @@
+2026-12-11 19:32:16.871991+00:00
+
+$ docker compose exec -T airflow-scheduler airflow db check
+exit_code=0
+[2026-12-11T19:32:26.801+0000] {db.py:1812} INFO - Connection successful.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+
+$ docker compose exec -T airflow-scheduler airflow dags list-import-errors --output json
+exit_code=0
+[]
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+
+$ docker compose exec -T airflow-scheduler /opt/dbt-venv/bin/dbt debug --project-dir /opt/airflow/dbt
+exit_code=1
+[0m19:32:39  Running with dbt=1.9.8
+[0m19:32:39  dbt version: 1.9.8
+[0m19:32:39  python version: 3.11.12
+[0m19:32:39  python path: /opt/dbt-venv/bin/python3.11
+[0m19:32:39  os info: Linux-7.0.14-linuxkit-x86_64-with-glibc2.36
+[0m19:32:39  Using profiles dir at /opt/airflow/dbt
+[0m19:32:39  Using profiles.yml file at /opt/airflow/dbt/profiles.yml
+[0m19:32:39  Using dbt_project.yml file at /opt/airflow/dbt/dbt_project.yml
+[0m19:32:39  adapter type: postgres
+[0m19:32:39  adapter version: 1.9.1
+[0m19:32:39  Configuration:
+[0m19:32:39    profiles.yml file [[32mOK found and valid[0m]
+[0m19:32:39    dbt_project.yml file [[32mOK found and valid[0m]
+[0m19:32:39  Required dependencies:
+[0m19:32:39   - git [[31mERROR[0m]
+
+[0m19:32:39  Connection:
+[0m19:32:39    host: postgres
+[0m19:32:39    port: 5432
+[0m19:32:39    user: shop
+[0m19:32:39    database: shop
+[0m19:32:39    schema: ods
+[0m19:32:39    connect_timeout: 10
+[0m19:32:39    role: None
+[0m19:32:39    search_path: None
+[0m19:32:39    keepalives_idle: 0
+[0m19:32:39    sslmode: None
+[0m19:32:39    sslcert: None
+[0m19:32:39    sslkey: None
+[0m19:32:39    sslrootcert: None
+[0m19:32:39    application_name: dbt
+[0m19:32:39    retries: 1
+[0m19:32:39  Registered adapter: postgres=1.9.1
+[0m19:32:40    Connection test: [[32mOK connection ok[0m]
+
+[0m19:32:40  [31m1 check failed:[0m
+[0m19:32:40  Error from git --help: User does not have permissions for this command: "git"
+
+
+$ docker compose exec -T airflow-scheduler /opt/dbt-venv/bin/pip check
+exit_code=0
+No broken requirements found.
+
+$ docker compose exec -T airflow-scheduler python --version
+exit_code=0
+Python 3.11.12
+
+$ docker compose exec -T airflow-scheduler airflow users list --output json
+exit_code=0
+[{"id": "1", "username": "admin", "email": "airflowadmin@example.com", "first_name": "Airflow", "last_name": "Admin", "roles": ["Admin"]}]
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.

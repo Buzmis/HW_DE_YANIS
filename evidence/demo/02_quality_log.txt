@@ -1,0 +1,86 @@
+[2026-12-11T20:14:24.493+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-11T20:14:24.523+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shop_pipeline.check_ods demo_002 [queued]>
+[2026-12-11T20:14:24.534+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shop_pipeline.check_ods demo_002 [queued]>
+[2026-12-11T20:14:24.534+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-11T20:14:24.547+0000] {taskinstance.py:2907} INFO - Executing <Task(BashOperator): check_ods> on 2026-12-11 20:14:03+00:00
+[2026-12-11T20:14:24.552+0000] {standard_task_runner.py:72} INFO - Started process 958 to run task
+[2026-12-11T20:14:24.556+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'shop_pipeline', 'check_ods', 'demo_002', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/shop_pipeline.py', '--cfg-path', '/tmp/tmpj1iblhzk']
+[2026-12-11T20:14:24.558+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask check_ods
+[2026-12-11T20:14:24.623+0000] {task_command.py:467} INFO - Running <TaskInstance: shop_pipeline.check_ods demo_002 [running]> on host 03c647889b2d
+[2026-12-11T20:14:24.742+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='shop_pipeline' AIRFLOW_CTX_TASK_ID='check_ods' AIRFLOW_CTX_EXECUTION_DATE='2026-12-11T20:14:03+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='demo_002'
+[2026-12-11T20:14:24.743+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-11T20:14:24.760+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-11T20:14:24.761+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', '/opt/dbt-venv/bin/python /opt/airflow/src/pipeline.py check_ods --batch-id "$BATCH_ID"']
+[2026-12-11T20:14:24.773+0000] {subprocess.py:99} INFO - Output:
+[2026-12-11T20:14:26.721+0000] {subprocess.py:106} INFO - [0m20:14:26  Running with dbt=1.9.8
+[2026-12-11T20:14:26.999+0000] {subprocess.py:106} INFO - [0m20:14:26  Registered adapter: postgres=1.9.1
+[2026-12-11T20:14:27.583+0000] {subprocess.py:106} INFO - [0m20:14:27  Found 6 models, 26 data tests, 4 sources, 434 macros
+[2026-12-11T20:14:27.587+0000] {subprocess.py:106} INFO - [0m20:14:27
+[2026-12-11T20:14:27.588+0000] {subprocess.py:106} INFO - [0m20:14:27  Concurrency: 1 threads (target='dev')
+[2026-12-11T20:14:27.589+0000] {subprocess.py:106} INFO - [0m20:14:27
+[2026-12-11T20:14:27.738+0000] {subprocess.py:106} INFO - [0m20:14:27  1 of 26 START test accepted_values_orders_status__new__paid__shipped__cancelled  [RUN]
+[2026-12-11T20:14:27.823+0000] {subprocess.py:106} INFO - [0m20:14:27  1 of 26 PASS accepted_values_orders_status__new__paid__shipped__cancelled ...... [[32mPASS[0m in 0.08s]
+[2026-12-11T20:14:27.828+0000] {subprocess.py:106} INFO - [0m20:14:27  2 of 26 START test history_intervals ........................................... [RUN]
+[2026-12-11T20:14:27.870+0000] {subprocess.py:106} INFO - [0m20:14:27  2 of 26 PASS history_intervals ................................................. [[32mPASS[0m in 0.04s]
+[2026-12-11T20:14:27.871+0000] {subprocess.py:106} INFO - [0m20:14:27  3 of 26 START test not_null_order_items_batch_id ............................... [RUN]
+[2026-12-11T20:14:27.984+0000] {subprocess.py:106} INFO - [0m20:14:27  3 of 26 PASS not_null_order_items_batch_id ..................................... [[32mPASS[0m in 0.11s]
+[2026-12-11T20:14:27.987+0000] {subprocess.py:106} INFO - [0m20:14:27  4 of 26 START test not_null_order_items_line_no ................................ [RUN]
+[2026-12-11T20:14:28.020+0000] {subprocess.py:106} INFO - [0m20:14:28  4 of 26 PASS not_null_order_items_line_no ...................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.023+0000] {subprocess.py:106} INFO - [0m20:14:28  5 of 26 START test not_null_order_items_order_id ............................... [RUN]
+[2026-12-11T20:14:28.054+0000] {subprocess.py:106} INFO - [0m20:14:28  5 of 26 PASS not_null_order_items_order_id ..................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.056+0000] {subprocess.py:106} INFO - [0m20:14:28  6 of 26 START test not_null_order_items_product_id ............................. [RUN]
+[2026-12-11T20:14:28.086+0000] {subprocess.py:106} INFO - [0m20:14:28  6 of 26 PASS not_null_order_items_product_id ................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.088+0000] {subprocess.py:106} INFO - [0m20:14:28  7 of 26 START test not_null_order_items_quantity ............................... [RUN]
+[2026-12-11T20:14:28.119+0000] {subprocess.py:106} INFO - [0m20:14:28  7 of 26 PASS not_null_order_items_quantity ..................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.121+0000] {subprocess.py:106} INFO - [0m20:14:28  8 of 26 START test not_null_order_items_unit_price ............................. [RUN]
+[2026-12-11T20:14:28.153+0000] {subprocess.py:106} INFO - [0m20:14:28  8 of 26 PASS not_null_order_items_unit_price ................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.155+0000] {subprocess.py:106} INFO - [0m20:14:28  9 of 26 START test not_null_order_items_updated_at ............................. [RUN]
+[2026-12-11T20:14:28.185+0000] {subprocess.py:106} INFO - [0m20:14:28  9 of 26 PASS not_null_order_items_updated_at ................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.187+0000] {subprocess.py:106} INFO - [0m20:14:28  10 of 26 START test not_null_orders_batch_id ................................... [RUN]
+[2026-12-11T20:14:28.214+0000] {subprocess.py:106} INFO - [0m20:14:28  10 of 26 PASS not_null_orders_batch_id ......................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.216+0000] {subprocess.py:106} INFO - [0m20:14:28  11 of 26 START test not_null_orders_order_id ................................... [RUN]
+[2026-12-11T20:14:28.244+0000] {subprocess.py:106} INFO - [0m20:14:28  11 of 26 PASS not_null_orders_order_id ......................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.245+0000] {subprocess.py:106} INFO - [0m20:14:28  12 of 26 START test not_null_orders_ordered_at ................................. [RUN]
+[2026-12-11T20:14:28.273+0000] {subprocess.py:106} INFO - [0m20:14:28  12 of 26 PASS not_null_orders_ordered_at ....................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.274+0000] {subprocess.py:106} INFO - [0m20:14:28  13 of 26 START test not_null_orders_status ..................................... [RUN]
+[2026-12-11T20:14:28.303+0000] {subprocess.py:106} INFO - [0m20:14:28  13 of 26 PASS not_null_orders_status ........................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.304+0000] {subprocess.py:106} INFO - [0m20:14:28  14 of 26 START test not_null_orders_updated_at ................................. [RUN]
+[2026-12-11T20:14:28.334+0000] {subprocess.py:106} INFO - [0m20:14:28  14 of 26 PASS not_null_orders_updated_at ....................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.335+0000] {subprocess.py:106} INFO - [0m20:14:28  15 of 26 START test not_null_products_batch_id ................................. [RUN]
+[2026-12-11T20:14:28.364+0000] {subprocess.py:106} INFO - [0m20:14:28  15 of 26 PASS not_null_products_batch_id ....................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.365+0000] {subprocess.py:106} INFO - [0m20:14:28  16 of 26 START test not_null_products_category ................................. [RUN]
+[2026-12-11T20:14:28.398+0000] {subprocess.py:106} INFO - [0m20:14:28  16 of 26 PASS not_null_products_category ....................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.399+0000] {subprocess.py:106} INFO - [0m20:14:28  17 of 26 START test not_null_products_price .................................... [RUN]
+[2026-12-11T20:14:28.434+0000] {subprocess.py:106} INFO - [0m20:14:28  17 of 26 PASS not_null_products_price .......................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.436+0000] {subprocess.py:106} INFO - [0m20:14:28  18 of 26 START test not_null_products_product_id ............................... [RUN]
+[2026-12-11T20:14:28.467+0000] {subprocess.py:106} INFO - [0m20:14:28  18 of 26 PASS not_null_products_product_id ..................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.469+0000] {subprocess.py:106} INFO - [0m20:14:28  19 of 26 START test not_null_products_product_name ............................. [RUN]
+[2026-12-11T20:14:28.499+0000] {subprocess.py:106} INFO - [0m20:14:28  19 of 26 PASS not_null_products_product_name ................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.500+0000] {subprocess.py:106} INFO - [0m20:14:28  20 of 26 START test not_null_products_updated_at ............................... [RUN]
+[2026-12-11T20:14:28.542+0000] {subprocess.py:106} INFO - [0m20:14:28  20 of 26 PASS not_null_products_updated_at ..................................... [[32mPASS[0m in 0.04s]
+[2026-12-11T20:14:28.543+0000] {subprocess.py:106} INFO - [0m20:14:28  21 of 26 START test order_items_key ............................................ [RUN]
+[2026-12-11T20:14:28.574+0000] {subprocess.py:106} INFO - [0m20:14:28  21 of 26 PASS order_items_key .................................................. [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.575+0000] {subprocess.py:106} INFO - [0m20:14:28  22 of 26 START test positive_values ............................................ [RUN]
+[2026-12-11T20:14:28.606+0000] {subprocess.py:106} INFO - [0m20:14:28  22 of 26 PASS positive_values .................................................. [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.609+0000] {subprocess.py:106} INFO - [0m20:14:28  23 of 26 START test relationships_order_items_order_id__order_id__ref_orders_ .. [RUN]
+[2026-12-11T20:14:28.648+0000] {subprocess.py:106} INFO - [0m20:14:28  23 of 26 PASS relationships_order_items_order_id__order_id__ref_orders_ ........ [[32mPASS[0m in 0.04s]
+[2026-12-11T20:14:28.649+0000] {subprocess.py:106} INFO - [0m20:14:28  24 of 26 START test relationships_order_items_product_id__product_id__ref_products_  [RUN]
+[2026-12-11T20:14:28.684+0000] {subprocess.py:106} INFO - [0m20:14:28  24 of 26 PASS relationships_order_items_product_id__product_id__ref_products_ .. [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.686+0000] {subprocess.py:106} INFO - [0m20:14:28  25 of 26 START test unique_orders_order_id ..................................... [RUN]
+[2026-12-11T20:14:28.720+0000] {subprocess.py:106} INFO - [0m20:14:28  25 of 26 PASS unique_orders_order_id ........................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.724+0000] {subprocess.py:106} INFO - [0m20:14:28  26 of 26 START test unique_products_product_id ................................. [RUN]
+[2026-12-11T20:14:28.758+0000] {subprocess.py:106} INFO - [0m20:14:28  26 of 26 PASS unique_products_product_id ....................................... [[32mPASS[0m in 0.03s]
+[2026-12-11T20:14:28.778+0000] {subprocess.py:106} INFO - [0m20:14:28
+[2026-12-11T20:14:28.779+0000] {subprocess.py:106} INFO - [0m20:14:28  Finished running 26 data tests in 0 hours 0 minutes and 1.19 seconds (1.19s).
+[2026-12-11T20:14:28.854+0000] {subprocess.py:106} INFO - [0m20:14:28
+[2026-12-11T20:14:28.855+0000] {subprocess.py:106} INFO - [0m20:14:28  [32mCompleted successfully[0m
+[2026-12-11T20:14:28.856+0000] {subprocess.py:106} INFO - [0m20:14:28
+[2026-12-11T20:14:28.858+0000] {subprocess.py:106} INFO - [0m20:14:28  Done. PASS=26 WARN=0 ERROR=0 SKIP=0 TOTAL=26
+[2026-12-11T20:14:29.384+0000] {subprocess.py:106} INFO - 2026-12-11 20:14:29,383 проверки ODS, ссылок, истории и значений пакета прошли
+[2026-12-11T20:14:29.396+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-11T20:14:29.433+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-11T20:14:29.433+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=shop_pipeline, task_id=check_ods, run_id=demo_002, execution_date=20261211T201403, start_date=20261211T201424, end_date=20261211T201429
+[2026-12-11T20:14:29.490+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-11T20:14:29.526+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-11T20:14:29.528+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-12-11T20:14:29.554+0000] {standard_task_runner.py:217} INFO - Process not found (most likely exited), stop collecting metrics

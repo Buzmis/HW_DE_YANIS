@@ -1,0 +1,41 @@
+2026-12-11 19:35:19.119105+00:00
+HTTP health
+{
+  "dag_processor": {
+    "latest_dag_processor_heartbeat": null,
+    "status": null
+  },
+  "metadatabase": {
+    "status": "healthy"
+  },
+  "scheduler": {
+    "latest_scheduler_heartbeat": "2026-12-11T19:35:15.386779+00:00",
+    "status": "healthy"
+  },
+  "triggerer": {
+    "latest_triggerer_heartbeat": null,
+    "status": null
+  }
+}
+UI login HTTP 200; authenticated=True; final_url=http://127.0.0.1:18080/home
+
+$ docker compose ps -a
+NAME                              IMAGE                                                                                             COMMAND                  SERVICE             CREATED              STATUS                          PORTS
+hw-de-yanis-airflow-init-1        hw-de-yanis-airflow:2.11.0-dbt1.9.8                                                               "/usr/bin/dumb-init …"   airflow-init        About a minute ago   Exited (0) About a minute ago   
+hw-de-yanis-airflow-scheduler-1   hw-de-yanis-airflow:2.11.0-dbt1.9.8                                                               "/usr/bin/dumb-init …"   airflow-scheduler   About a minute ago   Up About a minute (healthy)     8080/tcp
+hw-de-yanis-airflow-webserver-1   hw-de-yanis-airflow:2.11.0-dbt1.9.8                                                               "/usr/bin/dumb-init …"   airflow-webserver   About a minute ago   Up About a minute (healthy)     127.0.0.1:18080->8080/tcp
+hw-de-yanis-postgres-1            postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37   "docker-entrypoint.s…"   postgres            3 minutes ago        Up 3 minutes (healthy)          127.0.0.1:15432->5432/tcp
+
+$ docker compose logs --no-color --tail 12 airflow-init
+airflow-init-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+airflow-init-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+airflow-init-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+airflow-init-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+airflow-init-1  | Database migrating done!
+airflow-init-1  | /home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+airflow-init-1  | /home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+airflow-init-1  | /home/airflow/.local/lib/python3.11/site-packages/flask_limiter/extension.py:324 UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+airflow-init-1  | admin already exist in the db
+airflow-init-1  | /home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+airflow-init-1  | /home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+airflow-init-1  | 2.11.0

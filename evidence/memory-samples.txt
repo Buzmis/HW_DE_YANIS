@@ -1,0 +1,35 @@
+2026-12-11 19:34:48.752539+00:00
+hw-de-yanis-airflow-scheduler-1 | 488.3MiB / 1.66GiB | CPU 86.50%
+hw-de-yanis-airflow-webserver-1 | 679.9MiB / 900MiB | CPU 91.63%
+hw-de-yanis-postgres-1 | 35.57MiB / 512MiB | CPU 0.83%
+
+2026-12-11 19:35:11.630291+00:00
+hw-de-yanis-airflow-scheduler-1 | 414.5MiB / 1.66GiB | CPU 11.09%
+hw-de-yanis-airflow-webserver-1 | 716.6MiB / 900MiB | CPU 0.08%
+hw-de-yanis-postgres-1 | 37.54MiB / 512MiB | CPU 1.81%
+
+2026-12-11 19:35:33.894683+00:00
+hw-de-yanis-airflow-scheduler-1 | 414.9MiB / 1.66GiB | CPU 2.29%
+hw-de-yanis-airflow-webserver-1 | 745.5MiB / 900MiB | CPU 0.11%
+hw-de-yanis-postgres-1 | 42.37MiB / 512MiB | CPU 1.04%
+
+2026-12-11 19:35:56.179100+00:00
+hw-de-yanis-airflow-scheduler-1 | 414.9MiB / 1.66GiB | CPU 7.64%
+hw-de-yanis-airflow-webserver-1 | 745.3MiB / 900MiB | CPU 0.19%
+hw-de-yanis-postgres-1 | 42.34MiB / 512MiB | CPU 3.27%
+
+2026-12-11 19:36:18.444731+00:00
+hw-de-yanis-airflow-scheduler-1 | 414.9MiB / 1.66GiB | CPU 2.23%
+hw-de-yanis-airflow-webserver-1 | 743.6MiB / 900MiB | CPU 0.11%
+hw-de-yanis-postgres-1 | 42.28MiB / 512MiB | CPU 10.81%
+
+2026-12-11 19:36:40.876956+00:00
+hw-de-yanis-airflow-scheduler-1 | 417.1MiB / 1.66GiB | CPU 6.15%
+hw-de-yanis-airflow-webserver-1 | 743.9MiB / 900MiB | CPU 0.11%
+hw-de-yanis-postgres-1 | 42.27MiB / 512MiB | CPU 1.61%
+
+2026-12-11 19:37:03.335575+00:00
+hw-de-yanis-airflow-scheduler-1 | 424.1MiB / 1.66GiB | CPU 2.60%
+hw-de-yanis-airflow-webserver-1 | 743.9MiB / 900MiB | CPU 0.09%
+hw-de-yanis-postgres-1 | 42.4MiB / 512MiB | CPU 1.75%
+

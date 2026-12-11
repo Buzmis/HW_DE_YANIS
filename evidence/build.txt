@@ -1,0 +1,50 @@
+ Image hw-de-yanis-airflow:2.11.0-dbt1.9.8 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 583B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 473B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/apache/airflow:2.11.0-python3.11@sha256:6126ada380e94b4c0442fe72fee20d1d59e1ad10ff14398c4b75a606646ad26e
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 74B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/apache/airflow:2.11.0-python3.11@sha256:6126ada380e94b4c0442fe72fee20d1d59e1ad10ff14398c4b75a606646ad26e
+#5 resolve docker.io/apache/airflow:2.11.0-python3.11@sha256:6126ada380e94b4c0442fe72fee20d1d59e1ad10ff14398c4b75a606646ad26e 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 43B done
+#6 DONE 0.0s
+
+#7 [2/5] RUN python -m venv /opt/dbt-venv
+#7 CACHED
+
+#8 [3/5] COPY requirements.lock.txt /tmp/dbt-requirements.txt
+#8 CACHED
+
+#9 [4/5] RUN /opt/dbt-venv/bin/pip install --no-cache-dir -r /tmp/dbt-requirements.txt && /opt/dbt-venv/bin/pip check
+#9 CACHED
+
+#10 [5/5] RUN apt-get update && apt-get install -y --no-install-recommends git     && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:5b8b781ab0f6880cfb3d271faaa85b5ff9fedf12cccb881839e92ee70fea8519 done
+#11 exporting config sha256:1be8ca8f26286c264ab4b7466386c27e617a71fe507e4a6b4e382d05201b786d done
+#11 exporting attestation manifest sha256:57eb70e38fbe4043014b4adecd903eed7c332651b6ff8e5171407463f4368b7f
+#11 exporting attestation manifest sha256:57eb70e38fbe4043014b4adecd903eed7c332651b6ff8e5171407463f4368b7f 0.0s done
+#11 exporting manifest list sha256:5cc52fba927215ab7f33e582d091432a6ae21c8a81c7fd5449f68029463c71df 0.0s done
+#11 naming to docker.io/library/hw-de-yanis-airflow:2.11.0-dbt1.9.8 done
+#11 unpacking to docker.io/library/hw-de-yanis-airflow:2.11.0-dbt1.9.8 0.0s done
+#11 DONE 0.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image hw-de-yanis-airflow:2.11.0-dbt1.9.8 Built 

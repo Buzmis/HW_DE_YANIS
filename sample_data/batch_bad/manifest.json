@@ -1,0 +1,18 @@
+{
+  "batch_id": "batch_bad",
+  "batch_seq": 3,
+  "files": {
+    "products.csv": {
+      "rows": 1,
+      "sha256": "1339129ae8cb56668da1d58e2eed8360eb550cbe7ead30fded429a91538d30b0"
+    },
+    "orders.csv": {
+      "rows": 1,
+      "sha256": "f061c7625ff4575113f3548a5dd1a611c1fd249ef253ecefcd9308fd5c99ba5c"
+    },
+    "order_items.csv": {
+      "rows": 1,
+      "sha256": "8a26a25560ed54e4d5fdeeec310bec1be77ee1fe168746752deee8c04c488dd9"
+    }
+  }
+}

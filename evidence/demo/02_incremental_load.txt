@@ -1,0 +1,32 @@
+     table_name      | count 
+---------------------+-------
+ stg.products        |   130
+ stg.orders          |   370
+ stg.order_items     |  1050
+ ods.products        |   110
+ ods.orders          |   350
+ ods.order_items     |  1050
+ ods.product_history |   130
+(7 rows)
+
+ batch_id  | batch_seq |  status   | error_message 
+-----------+-----------+-----------+---------------
+ batch_001 |         1 | succeeded | 
+ batch_002 |         2 | succeeded | 
+(2 rows)
+
+ singleton | last_batch_seq | active_batch_id 
+-----------+----------------+-----------------
+ t         |              2 | 
+(1 row)
+
+ product_id | product_name |  category  | price  |       valid_from       |        valid_to        | is_current | batch_id  
+------------+--------------+------------+--------+------------------------+------------------------+------------+-----------
+          1 | Товар 001    | спорт      | 101.37 | 2026-11-01 00:00:00+00 | 2026-11-15 00:00:00+00 | f          | batch_001
+          1 | Товар 001    | аксессуары | 106.37 | 2026-11-15 00:00:00+00 |                        | t          | batch_002
+(2 rows)
+
+ order_id | line_no | count 
+----------+---------+-------
+(0 rows)
+

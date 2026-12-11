@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-11 19:37:08.723732+00:00",
+  "containers": [
+    {
+      "name": "/hw-de-yanis-airflow-init-1",
+      "status": "exited",
+      "exit_code": 0,
+      "oom_killed": false,
+      "restarts": 0,
+      "health": null,
+      "started_at": "2026-12-11T19:33:43.847885835Z"
+    },
+    {
+      "name": "/hw-de-yanis-airflow-scheduler-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "restarts": 0,
+      "health": "healthy",
+      "started_at": "2026-12-11T19:34:04.714931203Z"
+    },
+    {
+      "name": "/hw-de-yanis-airflow-webserver-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "restarts": 0,
+      "health": "healthy",
+      "started_at": "2026-12-11T19:34:04.364306566Z"
+    },
+    {
+      "name": "/hw-de-yanis-postgres-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "restarts": 0,
+      "health": "healthy",
+      "started_at": "2026-12-11T19:31:31.184624289Z"
+    }
+  ]
+}
